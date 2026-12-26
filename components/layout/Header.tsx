@@ -30,8 +30,8 @@ export function Header() {
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
           isScrolled
-            ? "glass-strong shadow-glass"
-            : "bg-transparent"
+            ? "bg-navy-950/80 backdrop-blur-xl border-b border-white/5 shadow-lg shadow-black/20"
+            : "bg-navy-950/40 backdrop-blur-md"
         )}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -86,7 +86,7 @@ export function Header() {
 
             {/* Mobile Menu Button */}
             <button
-              className="lg:hidden p-2 rounded-lg glass hover:glass-strong transition-all"
+              className="lg:hidden p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-all"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Toggle menu"
             >
@@ -120,7 +120,7 @@ export function Header() {
             />
 
             {/* Menu Content */}
-            <div className="relative h-full flex flex-col p-6 sm:p-8 ml-auto max-w-sm w-full glass-strong overflow-y-auto">
+            <div className="relative h-full flex flex-col p-6 sm:p-8 ml-auto max-w-sm w-full bg-navy-950/95 backdrop-blur-xl border-l border-white/10 overflow-y-auto">
               <div className="flex-1 pt-20 space-y-6">
                 {siteConfig.navigation.map((item, index) => (
                   <motion.div
