@@ -18,6 +18,7 @@ import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { CapabilitiesShowcase } from "@/components/ui/CapabilitiesShowcase";
 import { WhyChooseUs } from "@/components/ui/WhyChooseUs";
 import { TechStackVisualization } from "@/components/ui/TechStackVisualization";
+import { IndustriesShowcase } from "@/components/ui/IndustriesShowcase";
 import { ExpandingServicePanels } from "@/components/ui/ExpandingServicePanels";
 import { CaseStudySlider } from "@/components/ui/CaseStudySlider";
 import { EngagementModelTabs } from "@/components/ui/EngagementModelTabs";
@@ -311,64 +312,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Industries Grid */}
-      <section className="section-container relative bg-gradient-to-b from-transparent via-navy-900/50 to-transparent">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12 sm:mb-16"
-          >
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6">
-              Industries <span className="text-gradient">We Serve</span>
-            </h2>
-            <p className="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto px-4">
-              Delivering tailored technology solutions across diverse sectors
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {siteConfig.industries.map((industry, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
-                className="card-premium text-center p-4 sm:p-6"
-              >
-                <div className="text-3xl sm:text-4xl mb-2 sm:mb-3">
-                  {industry.icon === 'rocket' && '🚀'}
-                  {industry.icon === 'shopping-cart' && '🛒'}
-                  {industry.icon === 'heart-pulse' && '❤️'}
-                  {industry.icon === 'building-2' && '🏢'}
-                  {industry.icon === 'graduation-cap' && '🎓'}
-                  {industry.icon === 'factory' && '🏭'}
-                  {industry.icon === 'briefcase' && '💼'}
-                  {industry.icon === 'landmark' && '🏛️'}
-                </div>
-                <h3 className="font-semibold text-sm sm:text-base mb-1">{industry.name}</h3>
-                <p className="text-xs text-gray-400 hidden sm:block">{industry.description}</p>
-              </motion.div>
-            ))}
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mt-8 sm:mt-12"
-          >
-            <Link href="/industries" className="btn-glass group">
-              View All Industries
-              <ChevronRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </motion.div>
-        </div>
-      </section>
+      {/* Industries Showcase - Transformed */}
+      <IndustriesShowcase />
 
       {/* Final CTA Section */}
       <section className="section-container relative">
