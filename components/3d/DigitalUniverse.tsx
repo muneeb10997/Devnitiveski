@@ -170,52 +170,63 @@ function DigitalUniverseScene({ reducedMotion }: { reducedMotion: boolean }) {
 
     const time = state.clock.elapsedTime;
 
-    // Rotate entire universe slowly
+    // Rotate entire universe with varied speeds
     if (groupRef.current) {
-      groupRef.current.rotation.y += delta * 0.05;
-      groupRef.current.rotation.x = Math.sin(time * 0.1) * 0.1;
+      groupRef.current.rotation.y += delta * 0.08;
+      groupRef.current.rotation.x = Math.sin(time * 0.15) * 0.15;
+      groupRef.current.rotation.z = Math.cos(time * 0.1) * 0.05;
     }
 
     // Animate nodes with organic motion
     nodes.forEach((node, index) => {
       if (nodesRef.current[index]) {
-        // Apply velocity
-        node.position.add(node.velocity);
+        // Apply velocity with slight acceleration
+        const velocity = node.velocity.clone().multiplyScalar(1 + Math.sin(time + index) * 0.1);
+        node.position.add(velocity);
 
-        // Boundary check - keep within bounds
+        // Boundary check - keep within bounds with smooth bounce
         const maxDist = 3.5;
         if (node.position.length() > maxDist) {
-          node.velocity.multiplyScalar(-1);
+          node.velocity.multiplyScalar(-0.95);
+          node.position.normalize().multiplyScalar(maxDist);
         }
 
-        // Add subtle floating
-        const float = Math.sin(time * 0.5 + index) * 0.015;
+        // Add varied floating motion
+        const floatSpeed = 0.3 + (index % 3) * 0.2;
+        const floatAmount = 0.02 + (index % 2) * 0.01;
+        const float = Math.sin(time * floatSpeed + index * 1.5) * floatAmount;
         nodesRef.current[index].position.copy(node.position);
         nodesRef.current[index].position.y += float;
 
-        // Pulse effect
-        const pulse = 1 + Math.sin(time * 2 + index * 0.5) * 0.1;
+        // Enhanced pulse effect with varied timing
+        const pulseSpeed = 1.5 + (index % 4) * 0.5;
+        const pulse = 1 + Math.sin(time * pulseSpeed + index * 0.7) * 0.15;
         nodesRef.current[index].scale.setScalar(pulse);
       }
     });
 
-    // Animate particles
+    // Animate particles with more dynamic movement
     if (particlesRef.current) {
       const positions = particlesRef.current.geometry.attributes.position.array as Float32Array;
       
       for (let i = 0; i < positions.length; i += 3) {
-        // Rotate particles
+        // Rotate particles with varied speeds
         const x = positions[i];
         const y = positions[i + 1];
         const z = positions[i + 2];
         
         const radius = Math.sqrt(x * x + y * y + z * z);
-        const theta = Math.atan2(y, x) + delta * 0.05;
+        const particleSpeed = 0.03 + (i % 10) * 0.005;
+        const theta = Math.atan2(y, x) + delta * particleSpeed;
         const phi = Math.acos(z / radius);
         
-        positions[i] = radius * Math.sin(phi) * Math.cos(theta);
-        positions[i + 1] = radius * Math.sin(phi) * Math.sin(theta);
-        positions[i + 2] = radius * Math.cos(phi);
+        // Add wave motion to particles
+        const wave = Math.sin(time * 0.5 + i * 0.1) * 0.02;
+        const newRadius = radius + wave;
+        
+        positions[i] = newRadius * Math.sin(phi) * Math.cos(theta);
+        positions[i + 1] = newRadius * Math.sin(phi) * Math.sin(theta);
+        positions[i + 2] = newRadius * Math.cos(phi);
       }
       
       particlesRef.current.geometry.attributes.position.needsUpdate = true;
@@ -304,10 +315,10 @@ function DigitalUniverseScene({ reducedMotion }: { reducedMotion: boolean }) {
           />
         </bufferGeometry>
         <pointsMaterial
-          size={0.05}
+          size={0.02}
           vertexColors
           transparent
-          opacity={0.6}
+          opacity={0.2}
           sizeAttenuation
           blending={THREE.AdditiveBlending}
         />

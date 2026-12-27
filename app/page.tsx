@@ -47,6 +47,10 @@ export default function HomePage() {
         <div className="absolute inset-0 z-[1] pointer-events-none">
           <div className="absolute inset-0 bg-gradient-to-b from-navy-950/40 via-navy-950/20 to-navy-950/80" />
           <div className="absolute inset-0 bg-gradient-to-r from-navy-950/60 via-transparent to-navy-950/60" />
+          {/* Mask behind content area to reduce particle visibility */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="w-full max-w-5xl h-[700px] bg-gradient-radial from-navy-950/90 via-navy-950/40 to-transparent" />
+          </div>
         </div>
 
         {/* Hero Content */}
@@ -64,50 +68,47 @@ export default function HomePage() {
             >
               <Sparkles className="w-4 h-4 text-electric-400" />
               <span className="text-sm font-medium text-electric-400">
-                {siteConfig.tagline}
+                Software · AI · Automation · Cloud
               </span>
             </motion.div>
 
-            {/* Main Headline - New powerful copy */}
+            {/* Main Headline - 2 lines, responsive sizing, max 1000px */}
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="heading-display mb-8 leading-[1.1]"
+              className="mb-8 leading-[1.1] max-w-[1000px] mx-auto text-[clamp(2.25rem,4.2vw,3.75rem)]"
             >
-              <span className="block bg-clip-text text-transparent bg-gradient-to-r from-white via-electric-200 to-white">
-                Engineering Intelligent
+              <span className="block text-white">
+                Engineering Intelligent Technology.
               </span>
-              <span className="block text-gradient mt-2">
-                Technology
-              </span>
-              <span className="block bg-clip-text text-transparent bg-gradient-to-r from-white via-violet-200 to-white mt-2">
+              <span className="block bg-clip-text text-transparent bg-gradient-electric mt-2">
                 Accelerating What's Next
               </span>
             </motion.h1>
 
-            {/* Supporting copy */}
+            {/* Supporting copy - 18px, 1.6 line height, max 640px */}
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
-              className="text-body-lg text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed"
+              className="text-gray-300 mb-12 max-w-[640px] mx-auto text-[18px] leading-[1.6]"
             >
               {siteConfig.description}
             </motion.p>
 
-            {/* CTA Buttons */}
+            {/* CTA Buttons - 52px height */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.8 }}
               className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
             >
-              <Link href="/contact" className="btn-premium group text-lg px-10 py-5">
+              <Link href="/contact" className="btn-premium group text-lg px-10 h-[52px] inline-flex items-center hover:-translate-y-1 transition-all duration-200">
                 Start Your Project
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Link>
-              <Link href="/services" className="btn-glass text-lg px-10 py-5">
+              <Link href="/services" className="btn-glass text-lg px-10 h-[52px] inline-flex items-center hover:-translate-y-1 transition-all duration-200">
                 Explore Capabilities
               </Link>
             </motion.div>
