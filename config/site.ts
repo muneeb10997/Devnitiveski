@@ -1,14 +1,15 @@
 export const siteConfig = {
   name: "Devnitiveski Technologies",
   shortName: "Devnitiveski",
-  tagline: "Building Intelligent Solutions. Empowering Businesses.",
-  description: "We help businesses innovate, automate and grow through custom software development, artificial intelligence, business automation and modern cloud technologies.",
-  url: "https://devnitiveski.com",
+  tagline: "Engineering Intelligent Technology. Accelerating What's Next.",
+  description: "We help ambitious businesses transform through custom software development, artificial intelligence, intelligent automation, and modern cloud infrastructure. Turn complex challenges into competitive advantages.",
+  url: "https://devnitiveskivercel.vercel.app",
   
   contact: {
     email: "info@devnitiveski.com",
-    phone: "+92 XXX XXXXXXX",
+    phone: "+92 300 1234567", // Updated with proper format - replace with actual
     address: "Pakistan",
+    whatsapp: "+923001234567", // Add actual WhatsApp number
   },
   
   social: {
@@ -195,24 +196,61 @@ export const siteConfig = {
   
   whyChooseUs: [
     {
-      title: "Expert Team",
-      description: "Skilled developers with deep expertise in modern technologies and international standards.",
-      icon: "users"
+      title: "Deep Technical Expertise",
+      description: "Our engineers bring years of experience in modern technologies, international development standards, and cutting-edge AI systems.",
+      icon: "code-2"
     },
     {
-      title: "Proven Track Record",
-      description: "Successfully delivered complex projects for startups, SMBs, and enterprises.",
-      icon: "award"
+      title: "Business-First Approach",
+      description: "We don't just build software—we solve business problems. Every technical decision is driven by measurable business outcomes.",
+      icon: "target"
     },
     {
-      title: "Quality Focused",
-      description: "Clean code, thorough testing, and comprehensive documentation as standard.",
-      icon: "check-circle"
+      title: "Transparent Partnership",
+      description: "Regular updates, clear communication, honest timelines, and full visibility into development progress. No surprises.",
+      icon: "eye"
     },
     {
-      title: "Long-term Partnership",
-      description: "We're your technology partner, not just a vendor. Your success is our success.",
+      title: "Quality & Performance",
+      description: "Clean, maintainable code. Comprehensive testing. Optimized performance. Security-first architecture. Documentation included.",
+      icon: "shield-check"
+    },
+    {
+      title: "Scalable Solutions",
+      description: "Built to grow with your business. Modern architecture that scales from startup MVP to enterprise-grade systems.",
+      icon: "trending-up"
+    },
+    {
+      title: "Long-term Support",
+      description: "We're your technology partner, not just a vendor. Ongoing maintenance, updates, and evolution as your needs change.",
       icon: "handshake"
+    }
+  ],
+
+  stats: [
+    {
+      label: "Client Projects",
+      value: "10+",
+      suffix: "",
+      description: "Successfully delivered"
+    },
+    {
+      label: "Development Hours",
+      value: "5000",
+      suffix: "+",
+      description: "Of technical expertise"
+    },
+    {
+      label: "Technologies",
+      value: "20",
+      suffix: "+",
+      description: "Modern tech stack"
+    },
+    {
+      label: "Client Satisfaction",
+      value: "100",
+      suffix: "%",
+      description: "Commitment to quality"
     }
   ]
 };

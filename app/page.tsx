@@ -6,133 +6,158 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { 
   ArrowRight, 
   Sparkles,
-  CheckCircle2,
+  Zap,
+  TrendingUp,
+  Shield,
+  Rocket,
   ChevronRight
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { AINetworkCore } from "@/components/3d/AINetworkCore";
+import { DigitalUniverse } from "@/components/3d/DigitalUniverse";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
+import { CapabilitiesShowcase } from "@/components/ui/CapabilitiesShowcase";
+import { WhyChooseUs } from "@/components/ui/WhyChooseUs";
+import { TechStackVisualization } from "@/components/ui/TechStackVisualization";
 import { ExpandingServicePanels } from "@/components/ui/ExpandingServicePanels";
 import { CaseStudySlider } from "@/components/ui/CaseStudySlider";
 import { EngagementModelTabs } from "@/components/ui/EngagementModelTabs";
 import { ScrollFilledHeadline } from "@/components/ui/ScrollFilledHeadline";
 
 export default function HomePage() {
-  const { scrollY } = useScroll();
-  const heroOpacity = useTransform(scrollY, [0, 300], [1, 0]);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end start"]
+  });
+
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+  const heroScale = useTransform(scrollYProgress, [0, 0.5], [1, 0.95]);
 
   return (
-    <main className="relative">
-      {/* Hero Section with AI Network */}
-      <section className="relative min-h-screen flex items-center overflow-hidden pt-20">
-        {/* Background gradient only */}
-        <div className="absolute inset-0 mesh-gradient opacity-30 z-0 pointer-events-none" />
-
-        <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 w-full">
-          {/* Desktop: Two Column Layout */}
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center max-w-7xl mx-auto">
-            {/* Left Column: Text Content */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="order-1"
-            >
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                className="inline-flex items-center space-x-2 glass px-4 py-2 rounded-full mb-6"
-              >
-                <Sparkles className="w-4 h-4 text-electric-400" />
-                <span className="text-sm text-electric-400 font-medium">
-                  Building Intelligent Solutions
-                </span>
-              </motion.div>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-                className="font-bold mb-6 leading-tight"
-              >
-                <span className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl bg-clip-text text-transparent bg-gradient-to-r from-white via-electric-200 to-violet-200">
-                  Transform Your Business
-                </span>
-                <span className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-gradient mt-2">
-                  With Intelligence
-                </span>
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.5 }}
-                className="text-lg sm:text-xl text-gray-300 mb-8 max-w-xl"
-              >
-                {siteConfig.description}
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.6 }}
-                className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-8 lg:mb-0"
-              >
-                <Link href="/contact" className="btn-premium group w-full sm:w-auto">
-                  Start Your Project
-                  <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </Link>
-                <Link href="/services" className="btn-glass w-full sm:w-auto">
-                  Explore Services
-                </Link>
-              </motion.div>
-            </motion.div>
-
-            {/* Right Column: AI Network Visualization */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, delay: 0.4 }}
-              className="order-2 w-full h-[400px] sm:h-[500px] lg:h-[600px] relative"
-            >
-              {/* Container to prevent overflow */}
-              <div className="absolute inset-0 rounded-2xl overflow-hidden">
-                <AINetworkCore />
-              </div>
-            </motion.div>
-          </div>
+    <main ref={containerRef} className="relative">
+      {/* Immersive Hero Section with 3D Digital Universe */}
+      <section className="relative min-h-screen flex items-center overflow-hidden">
+        {/* 3D Background - Full bleed */}
+        <div className="absolute inset-0 z-0">
+          <DigitalUniverse />
         </div>
-      </section>
 
-      {/* Achievement Stats Section */}
-      <section className="section-container relative bg-gradient-to-b from-navy-950 via-navy-900/50 to-navy-950">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 max-w-6xl mx-auto">
-            {[
-              { value: 100, suffix: '+', label: 'Projects Delivered', icon: '🚀' },
-              { value: 98, suffix: '%', label: 'Client Satisfaction', icon: '⭐' },
-              { value: 50, suffix: '+', label: 'Enterprise Clients', icon: '🏢' },
-              { value: 24, suffix: '/7', label: 'Support Available', icon: '💬' }
-            ].map((stat, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="card-glow p-6 sm:p-8 text-center group"
-              >
-                <div className="text-4xl sm:text-5xl mb-3">{stat.icon}</div>
-                <div className="text-3xl sm:text-4xl font-bold text-gradient mb-2">
-                  <AnimatedCounter end={stat.value} suffix={stat.suffix} />
+        {/* Gradient overlays for depth */}
+        <div className="absolute inset-0 z-[1] pointer-events-none">
+          <div className="absolute inset-0 bg-gradient-to-b from-navy-950/40 via-navy-950/20 to-navy-950/80" />
+          <div className="absolute inset-0 bg-gradient-to-r from-navy-950/60 via-transparent to-navy-950/60" />
+        </div>
+
+        {/* Hero Content */}
+        <motion.div 
+          style={{ opacity: heroOpacity, scale: heroScale }}
+          className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-32"
+        >
+          <div className="max-w-5xl mx-auto text-center">
+            {/* Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="inline-flex items-center space-x-2 glass-card px-5 py-2.5 rounded-full mb-8"
+            >
+              <Sparkles className="w-4 h-4 text-electric-400" />
+              <span className="text-sm font-medium text-electric-400">
+                {siteConfig.tagline}
+              </span>
+            </motion.div>
+
+            {/* Main Headline - New powerful copy */}
+            <motion.h1
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="heading-display mb-8 leading-[1.1]"
+            >
+              <span className="block bg-clip-text text-transparent bg-gradient-to-r from-white via-electric-200 to-white">
+                Engineering Intelligent
+              </span>
+              <span className="block text-gradient mt-2">
+                Technology
+              </span>
+              <span className="block bg-clip-text text-transparent bg-gradient-to-r from-white via-violet-200 to-white mt-2">
+                Accelerating What's Next
+              </span>
+            </motion.h1>
+
+            {/* Supporting copy */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.6 }}
+              className="text-body-lg text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed"
+            >
+              {siteConfig.description}
+            </motion.p>
+
+            {/* CTA Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.8 }}
+              className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
+            >
+              <Link href="/contact" className="btn-premium group text-lg px-10 py-5">
+                Start Your Project
+                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <Link href="/services" className="btn-glass text-lg px-10 py-5">
+                Explore Capabilities
+              </Link>
+            </motion.div>
+
+            {/* Key metrics - Trust indicators */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 1 }}
+              className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 max-w-4xl mx-auto"
+            >
+              {siteConfig.stats.map((stat, index) => (
+                <div
+                  key={index}
+                  className="glass-card p-6 rounded-2xl text-center hover:scale-105 transition-transform duration-300"
+                >
+                  <div className="text-3xl md:text-4xl font-bold text-gradient mb-2">
+                    <AnimatedCounter end={parseInt(stat.value)} suffix={stat.suffix} />
+                  </div>
+                  <div className="text-sm text-gray-400">{stat.description}</div>
                 </div>
-                <div className="text-sm sm:text-base text-gray-400">{stat.label}</div>
-              </motion.div>
-            ))}
+              ))}
+            </motion.div>
           </div>
-        </div>
+        </motion.div>
+
+        {/* Scroll indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 1.5 }}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
+        >
+          <div className="flex flex-col items-center space-y-2">
+            <span className="text-xs text-gray-400 uppercase tracking-wider">Scroll to explore</span>
+            <motion.div
+              animate={{ y: [0, 8, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+              className="w-6 h-10 rounded-full border-2 border-electric-400/50 flex items-start justify-center p-2"
+            >
+              <motion.div className="w-1 h-2 rounded-full bg-electric-400" />
+            </motion.div>
+          </div>
+        </motion.div>
       </section>
+
+      {/* Interactive Capabilities Showcase */}
+      <CapabilitiesShowcase />
+
+      {/* Why Choose DEVNITIVESKI - Premium Visual Storytelling */}
+      <WhyChooseUs />
 
       {/* Expanding Service Panels Section */}
       <section className="section-container relative">
@@ -145,7 +170,7 @@ export default function HomePage() {
             className="text-center mb-12 sm:mb-16"
           >
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6">
-              Our <span className="text-gradient">Expertise</span>
+              Our <span className="text-gradient">Services</span>
             </h2>
             <p className="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto px-4">
               Comprehensive technology solutions designed to accelerate your digital transformation
@@ -162,6 +187,9 @@ export default function HomePage() {
           </motion.div>
         </div>
       </section>
+
+      {/* Technology Stack Visualization */}
+      <TechStackVisualization />
 
       {/* Scroll-Filled Headline */}
       <section className="section-container relative bg-gradient-to-b from-transparent via-navy-900/50 to-transparent">

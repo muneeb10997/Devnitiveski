@@ -10,23 +10,34 @@
   body {
     font-feature-settings: "rlig" 1, "calt" 1;
     @apply bg-navy-950 text-white antialiased;
+    background: radial-gradient(ellipse at top, rgba(0, 184, 230, 0.03) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom, rgba(139, 0, 230, 0.03) 0%, transparent 50%),
+                #000814;
+  }
+
+  /* Premium Typography Scale */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+    letter-spacing: -0.02em;
   }
 
   /* Custom scrollbar */
   ::-webkit-scrollbar {
-    width: 8px;
+    width: 10px;
   }
 
   ::-webkit-scrollbar-track {
-    @apply bg-navy-900;
+    @apply bg-navy-950;
+    border-left: 1px solid rgba(0, 184, 230, 0.1);
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply bg-electric-500 rounded-full;
+    @apply rounded-full;
+    background: linear-gradient(180deg, #00b8e6 0%, #8b00e6 100%);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-electric-400;
+    background: linear-gradient(180deg, #1ac9ff 0%, #a11aff 100%);
   }
 
   /* Reduced motion support */
@@ -189,5 +200,201 @@
 
   .heading-lg {
     @apply text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold;
+  }
+
+  /* Premium Typography System - Additional */
+  .heading-md {
+    @apply text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold leading-tight;
+    letter-spacing: -0.01em;
+  }
+
+  .heading-sm {
+    @apply text-lg sm:text-xl md:text-2xl font-semibold leading-tight;
+  }
+
+  .text-body-lg {
+    @apply text-lg sm:text-xl leading-relaxed;
+  }
+
+  .text-body {
+    @apply text-base sm:text-lg leading-relaxed;
+  }
+
+  /* Advanced Glassmorphism */
+  .glass-card {
+    @apply relative overflow-hidden rounded-3xl;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.04) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 32px 0 rgba(0, 8, 20, 0.5);
+  }
+
+  .glass-card::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-500;
+    background: linear-gradient(135deg, rgba(0, 184, 230, 0.1) 0%, rgba(139, 0, 230, 0.1) 100%);
+  }
+
+  @media (hover: hover) {
+    .glass-card:hover::before {
+      @apply opacity-100;
+    }
+  }
+
+  /* Interactive Cards with 3D Effect */
+  .card-interactive {
+    @apply relative overflow-hidden rounded-2xl;
+    @apply bg-gradient-to-br from-navy-800/40 to-navy-900/60;
+    @apply border border-white/10;
+    @apply transition-all duration-500;
+    transform-style: preserve-3d;
+  }
+
+  @media (hover: hover) {
+    .card-interactive:hover {
+      @apply border-electric-500/40;
+      box-shadow: 0 20px 60px rgba(0, 184, 230, 0.3);
+      transform: translateY(-8px) scale(1.02);
+    }
+  }
+
+  /* Gradient Borders */
+  .border-gradient {
+    position: relative;
+    background: linear-gradient(135deg, rgba(0, 184, 230, 0.2) 0%, rgba(139, 0, 230, 0.2) 100%);
+    padding: 2px;
+    border-radius: 1rem;
+  }
+
+  .border-gradient > * {
+    @apply bg-navy-900 rounded-2xl;
+  }
+
+  /* Advanced Glow Effects */
+  .glow-pulse {
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(0, 184, 230, 0.4), 0 0 40px rgba(0, 184, 230, 0.2);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(0, 184, 230, 0.6), 0 0 80px rgba(0, 184, 230, 0.4);
+    }
+  }
+
+  /* Floating Animation Utility */
+  .float-animation {
+    animation: float-smooth 6s ease-in-out infinite;
+  }
+
+  @keyframes float-smooth {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    33% {
+      transform: translateY(-15px) rotate(2deg);
+    }
+    66% {
+      transform: translateY(-8px) rotate(-2deg);
+    }
+  }
+
+  /* Shimmer Effect for Loading/Highlighting */
+  .shimmer {
+    background: linear-gradient(90deg, transparent, rgba(0, 184, 230, 0.3), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  /* Interactive Hover Gradient */
+  .hover-gradient {
+    @apply relative overflow-hidden;
+  }
+
+  .hover-gradient::after {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-500;
+    background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+                rgba(0, 184, 230, 0.15) 0%, 
+                rgba(139, 0, 230, 0.15) 50%, 
+                transparent 100%);
+    pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    .hover-gradient:hover::after {
+      @apply opacity-100;
+    }
+  }
+
+  /* Premium Focus States */
+  .focus-premium:focus {
+    @apply outline-none ring-2 ring-electric-500/50 ring-offset-2 ring-offset-navy-950;
+  }
+
+  /* Scroll-triggered animations */
+  .reveal {
+    @apply opacity-0 translate-y-8;
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.active {
+    @apply opacity-100 translate-y-0;
+  }
+
+  /* Stagger children for animations */
+  .stagger-children > * {
+    @apply opacity-0 translate-y-4;
+    animation: fade-in-up 0.6s ease-out forwards;
+  }
+
+  .stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+  .stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+  .stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+  .stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+  .stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+  .stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
+
+  @keyframes fade-in-up {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Premium Navigation */
+  .nav-link {
+    @apply relative text-gray-300 hover:text-white transition-colors duration-300;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-electric transition-all duration-300;
+  }
+
+  @media (hover: hover) {
+    .nav-link:hover::after {
+      @apply w-full;
+    }
+  }
+
+  .nav-link.active {
+    @apply text-electric-400;
+  }
+
+  .nav-link.active::after {
+    @apply w-full;
   }
 }
